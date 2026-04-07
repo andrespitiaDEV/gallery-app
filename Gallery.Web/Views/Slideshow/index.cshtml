@@ -1,0 +1,46 @@
+﻿@model List<ContentViewModel>
+@using System.Text.Json
+
+<div class="container text-center">
+
+    <!-- Selector categoría -->
+    <div class="mb-3">
+        @foreach (var cat in ViewBag.Categories)
+        {
+            <a href="/Slideshow/Index?categoryId=@cat.Id" class="btn btn-custom m-1">
+                @cat.Name
+            </a>
+        }
+    </div>
+
+    <!-- Slideshow -->
+    <div id="slideshow" style="height:80vh; display:flex; align-items:center; justify-content:center;">
+        <div id="slideContent"></div>
+    </div>
+
+</div>
+<script>
+    let items = @Html.Raw(JsonSerializer.Serialize(Model, new JsonSerializerOptions
+    {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    }));
+
+    let index = 0;
+
+    function renderSlide() {
+        if (!items.length) return;
+
+        let item = items[index];
+
+        let html = item.type === "image"
+            ? `<img src="${item.url}" style="max-height:80vh;" />`
+            : `<iframe width="800" height="450" src="${item.url}" frameborder="0"></iframe>`;
+
+        document.getElementById("slideContent").innerHTML = html;
+
+        index = (index + 1) % items.length;
+    }
+
+    renderSlide();
+    setInterval(renderSlide, 3000);
+</script>

@@ -1,0 +1,211 @@
+body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+    background-color: #020617 !important;
+}
+
+    .navbar .nav-link {
+        color: #e2e8f0 !important;
+    }
+
+        .navbar .nav-link:hover {
+            color: #38bdf8 !important;
+        }
+
+.card-custom {
+    background-color: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+    .card-custom:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.favorite-btn {
+    transition: transform 0.2s ease;
+}
+
+    .favorite-btn:hover {
+        transform: scale(1.2);
+    }
+
+.btn-custom {
+    background-color: #38bdf8;
+    border: none;
+    color: black;
+    font-weight: bold;
+}
+
+    .btn-custom:hover {
+        background-color: #0ea5e9;
+    }
+
+.form-control {
+    background-color: #1e293b;
+    border: none;
+    color: white;
+}
+.form-control {
+    background-color: #1e293b;
+    color: white;
+}
+
+.form-control::placeholder {
+    color: #cbd5f5 !important;
+}
+
+    .form-control:focus {
+        background-color: #1e293b;
+        color: white;
+        box-shadow: 0 0 0 2px #38bdf8;
+    }
+
+/* 🔔 Toast */
+.toast-custom {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #38bdf8;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: none;
+    z-index: 9999;
+}
+
+/* ⏳ Loader */
+.loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+}
+
+    .loader div {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #38bdf8;
+        border-top: 5px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#slideshow img {
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.form-control::placeholder {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.form-control::-webkit-input-placeholder {
+    color: #ffffff !important;
+}
+
+.form-control:-ms-input-placeholder {
+    color: #ffffff !important;
+}
+
+.modal-content {
+    background-color: #0f172a;
+    border-radius: 16px;
+    border: none;
+}
+
+.modal-dialog {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+.modal-body, .modal-content {
+    text-align: center;
+}
+
+.modal img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+}
+
+.modal iframe {
+    width: 100%;
+    height: 60vh;
+    border-radius: 12px;
+}
+
+.modal-backdrop.show {
+    backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+/* Animación modal */
+.modal.fade .modal-dialog {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Animación contenido interno */
+#modalBody {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.3s ease;
+}
+
+.modal.show #modalBody {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Hover suave en cards */
+.card-custom {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card-custom:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+/* Animación botón favorito */
+.favorite-btn {
+    transition: transform 0.2s ease;
+}
+
+    .favorite-btn:active {
+        transform: scale(1.4);
+    }

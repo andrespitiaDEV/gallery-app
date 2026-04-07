@@ -1,0 +1,28 @@
+﻿@model CreateContentViewModel
+
+<div class="container" style="max-width:500px; margin-top:80px;">
+
+    <h2 class="mb-4">Crear Contenido</h2>
+
+    <form asp-action="Create" method="post">
+
+        <input class="form-control mb-3" asp-for="Title" placeholder="Título" />
+        <input class="form-control mb-3" asp-for="Url" placeholder="URL" />
+        <input class="form-control mb-3" asp-for="ThumbnailUrl" placeholder="Thumbnail" />
+
+        <select class="form-control mb-3" asp-for="Type">
+            <option value="image">Imagen</option>
+            <option value="video">Video</option>
+        </select>
+
+        <select class="form-control mb-3" asp-for="CategoryId">
+            @foreach (var cat in ViewBag.Categories)
+            {
+                <option value="@cat.Id">@cat.Name</option>
+            }
+        </select>
+
+        <button class="btn btn-custom w-100">Guardar</button>
+
+    </form>
+</div>

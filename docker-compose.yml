@@ -1,0 +1,18 @@
+services:
+  db-postgres:
+    image: postgres:16
+    container_name: gallery_db_container
+    restart: always
+    #No son las mejores practicas dejar este tipo de contraseña 
+    #pero es por efectos de comodidad durante el desarrollo
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=123456 
+      - POSTGRES_DB=gallery_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

@@ -1,0 +1,40 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build
+bin/
+obj/
+Debug/
+Release/
+
+## Rider
+.idea/
+
+## VS Code
+.vscode/
+
+## Logs
+*.log
+
+## OS
+.DS_Store
+Thumbs.db
+
+## ASP.NET
+appsettings.Development.json
+
+## Entity Framework
+Migrations/
+
+## Docker (opcional)
+docker-compose.override.yml
+
+## Node (por si acaso)
+node_modules/
+
+## Otros
+*.cache

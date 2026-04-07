@@ -1,0 +1,18 @@
+﻿@model LoginViewModel
+
+<div class="container" style="max-width:400px; margin-top:100px;">
+
+    <h2 class="text-center mb-4">Login</h2>
+
+    <form asp-action="Login" method="post" onsubmit="showLoader()">
+
+        <input class="form-control mb-3" asp-for="Email" placeholder="Email" />
+        <input class="form-control mb-3" asp-for="Password" type="password" placeholder="Password" />
+
+        <button class="btn btn-custom w-100">Login</button>
+    </form>
+
+    <div class="text-center mt-3">
+        <a asp-action="Register">Crear cuenta</a>
+    </div>
+</div>

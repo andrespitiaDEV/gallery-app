@@ -1,0 +1,81 @@
+﻿@model List<ContentViewModel>
+
+<div class="mb-4">
+    @foreach (var cat in ViewBag.Categories)
+    {
+        <a asp-controller="Home"
+               asp-action="Index"
+               asp-route-categoryId="@cat.Id"
+               class="btn btn-custom m-1">
+            @cat.Name
+        </a>
+    }
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        var isFav = ((List<Guid>)ViewBag.Favorites).Contains(item.Id);
+
+        <div class="col-md-3 mb-4">
+            <div class="card-custom">
+
+                <img src="@item.ThumbnailUrl" class="card-img"
+                     onclick="showDetail('@item.Type', '@item.Url')" />
+
+                <div class="p-2 text-center">
+
+                    <button class="btn btn-danger btn-sm favorite-btn"
+                            onclick="toggleFavorite('@item.Id', this)">
+                        @(isFav ? "💖" : "❤️")
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="contentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content p-3">
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+        function showDetail(type, url) {
+        const container = document.getElementById("modalBody");
+        container.innerHTML = "";
+
+        setTimeout(() => {
+            let html = "";
+
+            if (type === "image") {
+                html = `<img src="${url}" />`;
+            } else {
+                html = `<iframe src="${url}?autoplay=1&mute=1"
+                                allow="autoplay; fullscreen"></iframe>`;
+            }
+
+            container.innerHTML = html;
+        }, 100);
+
+        const modal = new bootstrap.Modal(document.getElementById("contentModal"));
+        modal.show();
+    }
+
+    async function toggleFavorite(id, btn) {
+        const res = await fetch('/Favorite/Toggle', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contentId: id })
+        });
+
+        const data = await res.json();
+
+        btn.innerText = data.isFavorite ? "💖" : "❤️";
+    }
+</script>

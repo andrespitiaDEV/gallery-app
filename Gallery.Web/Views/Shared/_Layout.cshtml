@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Gallery</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div></div>
+    </div>
+
+    <div class="toast-custom" id="toast"></div>
+
+    <nav class="navbar navbar-expand-sm">
+        <div class="container-fluid">
+
+            <a class="navbar-brand text-white" asp-controller="Home" asp-action="Index">Gallery</a>
+
+            <div class="navbar-collapse justify-content-between">
+
+                <ul class="navbar-nav">
+                    <li><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+
+                    @if (Context.Session.GetString("UserId") != null)
+                    {
+                        <li><a class="nav-link" asp-controller="Home" asp-action="Favorites">Favoritos</a></li>
+                        <li><a class="nav-link text-success" asp-controller="Content" asp-action="Create">Crear</a></li>
+                        <li><a class="nav-link text-warning" asp-controller="Slideshow" asp-action="Index">Slideshow</a></li>
+                        <li class="nav-item"><a class="nav-link text-warning" asp-controller="Slideshow" asp-action="Favorites">Slideshow Fav</a></li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav">
+                    @if (Context.Session.GetString("UserId") != null)
+                    {
+                        <li><a class="nav-link text-danger" asp-controller="Auth" asp-action="Logout">Logout</a></li>
+                    }
+                    else
+                    {
+                        <li><a class="nav-link text-primary" asp-controller="Auth" asp-action="Login">Login</a></li>
+                    }
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+            function showLoader() {
+                document.getElementById("loader").style.display = "flex";
+            }
+            function hideLoader() {
+                document.getElementById("loader").style.display = "none";
+            }
+            function showToast(message) {
+                const toast = document.getElementById("toast");
+                toast.innerText = message;
+                toast.style.display = "block";
+                setTimeout(() => toast.style.display = "none", 2000);
+            }
+    </script>
+
+</body>
+</html>

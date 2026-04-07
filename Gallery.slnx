@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="Gallery.API/Gallery.API.csproj" />
+  <Project Path="Gallery.Business/Gallery.Business.csproj" />
+  <Project Path="Gallery.Data/Gallery.Data.csproj" />
+  <Project Path="Gallery.Entities/Gallery.Entities.csproj" />
+  <Project Path="Gallery.Web/Gallery.Web.csproj" Id="ac1d5ae7-38b6-45c2-8a91-4b2f7b822992" />
+</Solution>

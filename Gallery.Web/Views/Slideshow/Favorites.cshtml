@@ -1,0 +1,41 @@
+﻿@using System.Text.Json
+@model List<ContentViewModel>
+
+<div class="text-center">
+
+
+    <div id="slideContent"></div>
+
+</div>
+
+<script>
+    let items = @Html.Raw(JsonSerializer.Serialize(Model, new JsonSerializerOptions
+    {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    }));
+
+    let index = 0;
+    let duration = @ViewBag.Duration * 1000;
+
+    function renderSlide() {
+        if (!items.length) return;
+
+        let item = items[index];
+        let html = "";
+
+        if (item.type === "image") {
+            html = `<img src="${item.url}" style="max-height:80vh;" />`;
+        } else {
+            html = `<iframe width="800" height="450"
+                        src="${item.url}?autoplay=1&mute=1"
+                        allow="autoplay"></iframe>`;
+        }
+
+        document.getElementById("slideContent").innerHTML = html;
+
+        index = (index + 1) % items.length;
+    }
+
+    renderSlide();
+    setInterval(renderSlide, duration);
+</script>
